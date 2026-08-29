@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฝึกสอบแลปกริ๊ง ชีววิทยา</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>ฝึกสอบปฏิบัติการชีววิทยา — แลปกริ๊ง</h1>
+  <p class="sub">ฝึกตอบโจทย์ปฏิบัติการภายใต้เวลากดดัน จำลองการหมุนสถานี</p>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <div class="topic-head">
+      <label>เลือกหัวข้อที่จะฝึก</label>
+      <div class="mini-links">
+        <a id="selAll">เลือกทั้งหมด</a>
+        <a id="selNone">ล้างทั้งหมด</a>
+      </div>
+    </div>
+    <div class="topic-opts" id="topicOpts"></div>
+    <p class="pool-note" id="poolNote"></p>
+
+    <label>ตั้งเวลาต่อข้อ</label>
+    <div class="time-opts" id="timeOpts">
+      <button data-sec="30">30 วิ</button>
+      <button data-sec="45">45 วิ</button>
+      <button data-sec="60" class="active">60 วิ</button>
+      <button data-sec="90">90 วิ</button>
+    </div>
+    <div class="custom-row">
+      <span style="color:var(--muted)">หรือกรอกเอง:</span>
+      <input type="number" id="customSec" min="5" max="600" placeholder="วินาที">
+      <span style="color:var(--muted)">วินาที</span>
+    </div>
+    <button class="btn" id="startBtn">เริ่มฝึก ▶</button>
+    <p class="hint">
+      คลังโจทย์รวม <span id="bankCount"></span> ข้อ · 6 หัวข้อ:
+      กล้องจุลทรรศน์ · histology · สารชีวโมเลกุล · dissection · สรีรวิทยา · การจำแนกสิ่งมีชีวิต<br>
+      คีย์ลัด: <kbd>Space</kbd> หยุด/เล่นต่อ · <kbd>&rarr;</kbd> ข้าม · <kbd>A</kbd> ดูเฉลย · <kbd>N</kbd> ข้อถัดไป
+    </p>
+  </div>
+
+  <!-- PRACTICE SCREEN -->
+  <div id="practiceScreen" class="card hidden">
+    <div class="topbar">
+      <span class="pill">ทำไปแล้ว: <b id="doneCount">0</b> ข้อ</span>
+      <span class="pill" id="poolPill"></span>
+      <span class="pill" id="statusPill">กำลังทำ</span>
+    </div>
+    <div class="topic" id="qTopic"></div>
+    <div class="question" id="qText"></div>
+
+    <textarea id="userAnswer" placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+
+    <div class="timerbar-outer"><div class="timerbar-inner" id="timerBar"></div></div>
+    <div class="time-text" id="timeText"></div>
+
+    <div class="controls">
+      <button class="btn secondary" id="pauseBtn">หยุดชั่วคราว ⏸</button>
+      <button class="btn secondary" id="skipBtn">ข้าม ⏭</button>
+      <button class="btn blue" id="answerBtn">ดูเฉลย 👁</button>
+      <button class="btn" id="nextBtn">ข้อถัดไป →</button>
+    </div>
+
+    <div class="answer-box hidden" id="answerBox">
+      <h3>เฉลย</h3>
+      <p id="answerText"></p>
+    </div>
+
+    <p class="hint">
+      คีย์ลัด: <kbd>Space</kbd> หยุด/เล่นต่อ · <kbd>&rarr;</kbd> ข้าม · <kbd>A</kbd> ดูเฉลย · <kbd>N</kbd> ข้อถัดไป
+      &nbsp;|&nbsp; <a href="#" id="endLink" style="color:var(--accent-2)">จบเซสชัน</a>
+    </p>
+  </div>
+</div>
+
+<!-- COUNTDOWN OVERLAY -->
+<div id="overlay" class="hidden"><div id="countNum">3</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
